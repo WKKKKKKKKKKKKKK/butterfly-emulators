@@ -65,21 +65,21 @@ julia --project=julia 4_experiments/T1_base.jl           # Δσ (Sec. 3.2)
 python 4_experiments/T1_emulators.py
 python 4_experiments/T1_analysis.py
 julia --project=julia 4_experiments/T1c_blocks_base.jl   # block decomposition (Sec. 3.2)
-python 4_experiments/T1c_blocks_emulators.py <plain and _dag models>
+python 4_experiments/T1c_blocks_emulators.py 0_s0 0_s0_dag 0_s1 0_s1_dag 0_s2 0_s2_dag \n       B_s0 B_s0_dag B_s1 B_s1_dag B_s2 B_s2_dag C_s0 C_s0_dag C_s1 C_s1_dag C_s2 C_s2_dag
 python 4_experiments/T1c_blocks_analysis.py
 julia --project=julia 4_experiments/T1_svd_base.jl       # singular values (App. E)
 python 4_experiments/T1_emulators.py --svd
 python 4_experiments/T1_svd_analysis.py
-python 4_experiments/T2_twins.py <_dag models>           # error growth (Sec. 3.3)
+python 4_experiments/T2_twins.py 0_s0_dag 0_s1_dag 0_s2_dag \n       B_s0_dag B_s1_dag B_s2_dag C_s0_dag C_s1_dag C_s2_dag   # error growth (Sec. 3.3)
 julia --project=julia 4_experiments/C3_t85_twins.jl
 python 4_experiments/T2_analysis.py
 julia --project=julia 4_experiments/T2_small_base.jl
-python 4_experiments/T2_twins.py --small <0 and B _dag models>
+python 4_experiments/T2_twins.py --small 0_s0_dag 0_s1_dag 0_s2_dag \n       B_s0_dag B_s1_dag B_s2_dag
 python 4_experiments/T2_small_analysis.py
 julia --project=julia 4_experiments/T3_traj.jl           # Lyapunov spectra (Sec. 3.4)
 julia --project=julia 4_experiments/T3_base.jl phi_40min
 julia --project=julia 4_experiments/T3_base.jl phi_6h
-python 4_experiments/T3_emulators.py <plain and _dag models>
+python 4_experiments/T3_emulators.py 0_s0 0_s0_dag 0_s1 0_s1_dag 0_s2 0_s2_dag \n       B_s0 B_s0_dag B_s1 B_s1_dag B_s2 B_s2_dag C_s0 C_s0_dag C_s1 C_s1_dag C_s2 C_s2_dag
 python 4_experiments/T3_analysis.py
 python 4_experiments/T4_conservation.py                  # budgets (Sec. 3.4)
 python 4_experiments/T4_budget_per_l.py
